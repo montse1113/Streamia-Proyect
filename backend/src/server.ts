@@ -19,6 +19,8 @@ export class Server {
 
     this.app.use(helmet());
     this.app.use(cors({ origin: options.frontendUrl }));
+    // the Stripe webhook needs the raw body to check the signature, so it skips express.json()
+    this.app.use("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }));
     this.app.use(express.json());
     this.app.use("/api", options.routes);
     this.app.use(errorHandler);
