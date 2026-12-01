@@ -7,6 +7,7 @@ import Episode from "./Episode.ts";
 import Plan from "./Plan.ts";
 import Subscription from "./Subscription.ts";
 import Payment from "./Payment.ts";
+import WatchProgress from "./WatchProgress.ts";
 
 // relations
 Title.belongsToMany(Genre, { through: TitleGenre, as: "genres", foreignKey: "titleId", otherKey: "genreId" });
@@ -30,4 +31,13 @@ Payment.belongsTo(Subscription, { foreignKey: "subscriptionId" });
 User.hasMany(Payment, { as: "payments", foreignKey: "userId" });
 Payment.belongsTo(User, { foreignKey: "userId" });
 
-export { User, Title, Genre, TitleGenre, Season, Episode, Plan, Subscription, Payment };
+User.hasMany(WatchProgress, { as: "watchProgress", foreignKey: "userId" });
+WatchProgress.belongsTo(User, { foreignKey: "userId" });
+
+Title.hasMany(WatchProgress, { as: "watchProgress", foreignKey: "titleId" });
+WatchProgress.belongsTo(Title, { foreignKey: "titleId" });
+
+Episode.hasMany(WatchProgress, { as: "watchProgress", foreignKey: "episodeId" });
+WatchProgress.belongsTo(Episode, { foreignKey: "episodeId" });
+
+export { User, Title, Genre, TitleGenre, Season, Episode, Plan, Subscription, Payment, WatchProgress };
