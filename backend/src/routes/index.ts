@@ -8,6 +8,7 @@ import { PlanRoutes } from "./plan.routes.ts";
 import { SubscriptionRoutes } from "./subscription.routes.ts";
 import { PlaybackRoutes } from "./playback.routes.ts";
 import { WebhookRoutes } from "./webhook.routes.ts";
+import { PaymentRoutes } from "./payment.routes.ts";
 
 export class AppRoutes {
     static get router(): Router {
@@ -25,6 +26,7 @@ export class AppRoutes {
         router.use("/v1/subscriptions", SubscriptionRoutes.router);
         router.use("/v1/playback", PlaybackRoutes.router);
         router.use("/v1/webhooks", WebhookRoutes.router);
+        router.use("/v1/payments", PaymentRoutes.router);
 
 
         return router;
