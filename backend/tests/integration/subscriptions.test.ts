@@ -5,9 +5,12 @@ import { Plan, Subscription } from "../../src/models/index.ts";
 import sequelizeConnection from "../../src/conf/sequelize.connection.ts";
 
 // fake Stripe: the tests never call the real API and do not need the secret key
-const { createSession } = vi.hoisted(() => ({ createSession: vi.fn() }));
+const { createSession, updateSubscription } = vi.hoisted(() => ({ createSession: vi.fn(), updateSubscription: vi.fn() }));
 vi.mock("../../src/conf/stripe.ts", () => ({
-    getStripe: () => ({ checkout: { sessions: { create: createSession } } }),
+    getStripe: () => ({
+        checkout: { sessions: { create: createSession } },
+        subscriptions: { update: updateSubscription },
+    }),
 }));
 
 const CUSTOMER_ID = 2; // seed customer of schema.sql
@@ -21,6 +24,8 @@ beforeAll(async () => {
 beforeEach(async () => {
     createSession.mockReset();
     createSession.mockResolvedValue({ url: FAKE_URL });
+    updateSubscription.mockReset();
+    updateSubscription.mockResolvedValue({});
     await Subscription.destroy({ where: { userId: CUSTOMER_ID } });
 });
 
@@ -120,5 +125,45 @@ describe("GET /api/v1/subscriptions/me", () => {
         expect(res.body.data.plan.name).toBe("Premium");
         expect(res.body.data.stripeSubsId).toBeUndefined();
         expect(res.body.data.plan.priceId).toBeUndefined();
+    });
+});
+
+describe("DELETE /api/v1/subscriptions/me", () => {
+    it("returns 401 without a token", async () => {
+        const res = await request(app).delete("/api/v1/subscriptions/me");
+
+        expect(res.status).toBe(401);
+        expect(updateSubscription).not.toHaveBeenCalled();
+    });
+
+    it("returns 404 when there is no active subscription", async () => {
+        const res = await request(app).delete("/api/v1/subscriptions/me").set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.status).toBe(404);
+        expect(updateSubscription).not.toHaveBeenCalled();
+    });
+
+    it("cancels at the end of the period and keeps the period end", async () => {
+        const periodEnd = new Date("2027-01-01T00:00:00Z");
+        await Subscription.create({
+            userId: CUSTOMER_ID,
+            planId: 1,
+            status: "active",
+            stripeSubsId: "sub_test_cancel",
+            currentPeriodEnd: periodEnd,
+        });
+
+        const res = await request(app).delete("/api/v1/subscriptions/me").set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.status).toBe(200);
+        expect(res.body.data.status).toBe("canceled");
+        expect(new Date(res.body.data.currentPeriodEnd).getTime()).toBe(periodEnd.getTime());
+        expect(res.body.data.stripeSubsId).toBeUndefined();
+
+        // Stripe stops charging when the period ends instead of canceling right away
+        expect(updateSubscription).toHaveBeenCalledWith("sub_test_cancel", { cancel_at_period_end: true });
+
+        const saved = await Subscription.findOne({ where: { userId: CUSTOMER_ID } });
+        expect(saved?.status).toBe("canceled");
     });
 });

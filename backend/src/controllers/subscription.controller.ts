@@ -17,4 +17,10 @@ export class SubscriptionController {
         const subscription = await this.subscriptionService.getMine(id);
         res.json({ data: subscription });
     };
+
+    public cancel = async (_req: Request, res: Response) => {
+        const { id } = res.locals.user as TokenPayload;
+        const subscription = await this.subscriptionService.cancelMine(id);
+        res.json({ data: subscription });
+    };
 }
