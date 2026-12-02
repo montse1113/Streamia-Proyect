@@ -16,6 +16,8 @@ export class Server {
   constructor(options: ServerOptions) {
     this.port = options.port;
     this.app = express();
+    //Railway sends the requests through a proxy, this makes req.ip the real client ip for the rate limit
+    this.app.set("trust proxy", 1);
 
     this.app.use(helmet());
     this.app.use(cors({ origin: options.frontendUrl }));
