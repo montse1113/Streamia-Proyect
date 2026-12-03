@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuthStore } from '../store/authStore'
 
 // Same look as the button of the 404 page
 const buttonClass =
@@ -7,7 +7,7 @@ const buttonClass =
 
 // Stripe sends the user here after paying (success_url in the backend)
 export function SubscriptionSuccessPage() {
-  const { user } = useAuth()
+  const user = useAuthStore((state) => state.user)
 
   return (
     <section className="py-16 text-center">

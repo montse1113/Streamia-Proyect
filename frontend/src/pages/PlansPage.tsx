@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { getPlans } from '../api/plans'
 import { PlanList } from '../components/PlanList'
 import { alertClass, loadingClass } from '../components/statusStyles'
-import { useAuth } from '../context/AuthContext'
+import { createCheckout } from '../api/subscriptions'
+import { useAuthStore } from '../store/authStore'
 import type { Plan } from '../types/plan'
 
 // Container: loads the plans, handles the states and starts the Stripe checkout
 export function PlansPage() {
-  const { user, authFetch } = useAuth()
+  const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
 
   const [plans, setPlans] = useState<Plan[]>([])
@@ -52,9 +53,9 @@ export function PlansPage() {
 
     try {
       // only the planId is sent; the user comes from the token
-      const response = await authFetch<{ data: { url: string } }>('/subscriptions/checkout', 'POST', { planId })
+      const url = await createCheckout(planId)
       // Stripe is another website, so we leave the app with a full page change
-      window.location.href = response.data.url
+      window.location.href = url
     } catch (err) {
       // 409: "You already have an active subscription." comes from the API
       setSubscribeError(err instanceof Error ? err.message : 'Something went wrong. Please try again later.')

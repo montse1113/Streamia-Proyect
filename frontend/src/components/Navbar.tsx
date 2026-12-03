@@ -1,12 +1,20 @@
-import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuthStore } from '../store/authStore'
 
 // Same look for every link in the navbar
 const linkClass =
   'rounded-lg px-3 py-2 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
 export function Navbar() {
-  const { user, logout } = useAuth()
+  // selectors: the navbar only updates when user changes
+  const user = useAuthStore((state) => state.user)
+  const logout = useAuthStore((state) => state.logout)
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
 
   return (
     <header className="bg-black text-white">
@@ -22,7 +30,7 @@ export function Navbar() {
           {user ? (
             <>
               <span className="text-neutral-300">Hi, {user.name}</span>
-              <button type="button" onClick={logout} className={`${linkClass} border border-neutral-700`}>
+              <button type="button" onClick={handleLogout} className={`${linkClass} border border-neutral-700`}>
                 Log out
               </button>
             </>

@@ -28,19 +28,17 @@ function getErrorMessage(data: unknown) {
   return 'Something went wrong. Please try again later.'
 }
 
-// Calls the API with Axios. The token is only for protected routes
+// Calls the API with Axios. The interceptors add the token and handle the 401
 export async function apiFetch<T>(
   path: string,
   method = 'GET',
   body?: unknown,
-  token?: string | null,
 ): Promise<T> {
   try {
     const response = await client.request<T>({
       url: path,
       method,
       data: body,
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     })
     return response.data
   } catch (error) {
