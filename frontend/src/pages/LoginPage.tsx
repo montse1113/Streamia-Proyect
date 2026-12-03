@@ -1,13 +1,13 @@
 import { useState, type SubmitEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuthStore } from '../store/authStore'
 import {
   cardClass, errorClass, footerClass, formClass, inputClass,
   labelClass, linkClass, submitClass, titleClass,
 } from '../components/formStyles'
 
 export function LoginPage() {
-  const { login } = useAuth()
+  const login = useAuthStore((state) => state.login)
   const navigate = useNavigate()
   const location = useLocation()
   // page to go back to after logging in (PlansPage sends it), or the catalog

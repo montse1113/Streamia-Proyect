@@ -1,14 +1,14 @@
 import { useState, type SubmitEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { register } from '../api/auth'
-import { useAuth } from '../context/AuthContext' // Access the login function from AuthContext to log in after registering
+import { useAuthStore } from '../store/authStore'
 import {
   cardClass, errorClass, footerClass, formClass, hintClass, inputClass,
   labelClass, linkClass, submitClass, titleClass,
 } from '../components/formStyles'
 
 export function RegisterPage() {
-  const { login } = useAuth()
+  const login = useAuthStore((state) => state.login)
   const navigate = useNavigate()
   const location = useLocation()
   // page to go back to after signing up (comes from the login), or the catalog
