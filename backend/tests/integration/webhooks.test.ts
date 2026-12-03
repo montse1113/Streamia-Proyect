@@ -22,7 +22,7 @@ let subscriptionId: number;
 
 process.env.STRIPE_WEBHOOK_SECRET = SECRET;
 
-function checkoutEvent(eventId: string, type = "checkout.session.completed") {
+function checkoutEvent(eventId: string, type = "checkout.session.completed", paymentStatus = "paid") {
     return JSON.stringify({
         id: eventId,
         object: "event",
@@ -32,6 +32,7 @@ function checkoutEvent(eventId: string, type = "checkout.session.completed") {
                 object: "checkout.session",
                 metadata: { subscriptionId: String(subscriptionId) },
                 subscription: "sub_test_webhook",
+                payment_status: paymentStatus,
                 amount_total: 14900,
                 currency: "mxn",
             },
@@ -114,6 +115,28 @@ describe("POST /api/v1/webhooks/stripe", () => {
         expect(second.status).toBe(200);
         expect(await Payment.count({ where: { stripeEventId: "evt_test_repeated" } })).toBe(1);
         expect(retrieveSubscription).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not activate a checkout that is not paid yet", async () => {
+        const res = await sendEvent(checkoutEvent("evt_test_unpaid", "checkout.session.completed", "unpaid"));
+
+        expect(res.status).toBe(200);
+
+        const subscription = await Subscription.findByPk(subscriptionId);
+        expect(subscription?.status).toBe("pending");
+        expect(await Payment.count({ where: { userId: CUSTOMER_ID } })).toBe(0);
+    });
+
+    it("does not change a subscription that is no longer pending", async () => {
+        await Subscription.update({ status: "canceled" }, { where: { id: subscriptionId } });
+
+        const res = await sendEvent(checkoutEvent("evt_test_old"));
+
+        expect(res.status).toBe(200);
+
+        const subscription = await Subscription.findByPk(subscriptionId);
+        expect(subscription?.status).toBe("canceled");
+        expect(await Payment.count({ where: { userId: CUSTOMER_ID } })).toBe(0);
     });
 
     it("answers 200 to other events without changing anything", async () => {

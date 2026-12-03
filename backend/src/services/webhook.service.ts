@@ -34,9 +34,13 @@ export class WebhookService {
         const alreadySaved = await Payment.findOne({ where: { stripeEventId: eventId } });
         if (alreadySaved) return;
 
+        // some payment methods complete the checkout before the money arrives
+        if (session.payment_status !== "paid") return;
+
         // the checkout saved our subscription id in the metadata
         const subscription = await Subscription.findByPk(Number(session.metadata?.subscriptionId));
-        if (!subscription) return;
+        // an old event can't change a subscription that was already activated or canceled
+        if (!subscription || subscription.status !== "pending") return;
 
         const stripeSubsId = typeof session.subscription === "string" ? session.subscription : (session.subscription?.id ?? null);
 

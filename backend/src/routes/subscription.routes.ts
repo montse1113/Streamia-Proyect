@@ -16,6 +16,7 @@ export class SubscriptionRoutes {
         router.use(authenticate(new JwtAdapter()));
         router.post("/checkout", checkoutValidator, validate, subscriptionController.checkout);
         router.get("/me", subscriptionController.me);
+        router.delete("/me", subscriptionController.cancel);
 
         return router;
     }

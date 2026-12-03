@@ -42,6 +42,24 @@ describe("GET /api/v1/playback/:titleId", () => {
         expect(res.body.data).toBeUndefined();
     });
 
+    it("keeps access after canceling until the paid period ends", async () => {
+        const nextMonth = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+        await Subscription.update({ status: "canceled", currentPeriodEnd: nextMonth }, { where: { userId: CUSTOMER_ID } });
+
+        const res = await request(app).get(`/api/v1/playback/${MOVIE_ID}`).set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.status).toBe(200);
+    });
+
+    it("returns 403 when the paid period already ended", async () => {
+        const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+        await Subscription.update({ currentPeriodEnd: yesterday }, { where: { userId: CUSTOMER_ID } });
+
+        const res = await request(app).get(`/api/v1/playback/${MOVIE_ID}`).set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.status).toBe(403);
+    });
+
     it("returns the video of a movie and starts at 0", async () => {
         const res = await request(app).get(`/api/v1/playback/${MOVIE_ID}`).set("Authorization", `Bearer ${customerToken}`);
 

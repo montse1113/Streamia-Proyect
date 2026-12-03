@@ -56,6 +56,23 @@ export class SubscriptionService {
         return { url: session.url };
     }
 
+    // Stripe stops charging at the end of the period, the user keeps access until then
+    public async cancelMine(userId: number): Promise<SubscriptionResponseDto> {
+        const subscription = (await Subscription.findOne({
+            where: { userId, status: "active" },
+            include: [{ model: Plan, as: "plan" }],
+        })) as SubscriptionWithPlan | null;
+        if (!subscription) {
+            throw new HttpError(404, "You don't have an active subscription to cancel.");
+        }
+
+        if (subscription.stripeSubsId) {
+            await getStripe().subscriptions.update(subscription.stripeSubsId, { cancel_at_period_end: true });
+        }
+        await subscription.update({ status: "canceled" });
+        return SubscriptionResponseDto.create(subscription);
+    }
+
     // latest subscription that is not an unfinished checkout, or null if there is none
     public async getMine(userId: number): Promise<SubscriptionResponseDto | null> {
         const subscription = (await Subscription.findOne({
