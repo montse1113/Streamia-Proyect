@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { TitleDetail } from '../types/title'
 import { SeasonList } from './SeasonList'
 
@@ -35,7 +36,17 @@ export function TitleInfo({ title }: TitleInfoProps) {
 
         <p className="mt-4 leading-relaxed">{title.synopsis ?? 'No synopsis yet.'}</p>
 
-        {title.type === 'series' && <SeasonList seasons={title.seasons ?? []} />}
+        {/* Movies have one video, series have one per episode */}
+        {title.type === 'movie' && (
+          <Link
+            to={`/watch/${title.id}`}
+            className="mt-6 inline-block rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            ▶ Play
+          </Link>
+        )}
+
+        {title.type === 'series' && <SeasonList titleId={title.id} seasons={title.seasons ?? []} />}
       </div>
     </article>
   )
