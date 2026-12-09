@@ -34,7 +34,7 @@ export function TitleInfo({ title }: TitleInfoProps) {
           <p className="mt-3 text-sm">Genres: {title.genres.map((genre) => genre.name).join(', ')}</p>
         )}
 
-                <p className="mt-4 leading-relaxed">{title.synopsis ?? 'No synopsis yet.'}</p>
+        <p className="mt-4 leading-relaxed">{title.synopsis ?? 'No synopsis yet.'}</p>
 
         {/* Movies have one video, series have one per episode */}
         {title.type === 'movie' && (
