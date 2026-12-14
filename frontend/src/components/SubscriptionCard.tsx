@@ -24,7 +24,7 @@ export function SubscriptionCard({ subscription, onCancel, isCanceling }: Subscr
   return (
     <article className="rounded-2xl bg-white p-6 shadow">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">{plan.name}</h2>
+        <h3 className="text-xl font-bold">{plan.name}</h3>
         <span className={`rounded-full px-3 py-1 text-sm font-medium ${label.className}`}>{label.text}</span>
       </div>
       <p className="mt-1 text-slate-600">
