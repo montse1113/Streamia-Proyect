@@ -1,8 +1,14 @@
 import { body } from "express-validator";
 
 export const registerValidator = [
-  body("name").trim().notEmpty().withMessage("Please enter your name.").isLength({ max: 80 }).withMessage("Your name can have up to 80 characters."),
-  body("lastName").trim().notEmpty().withMessage("Please enter your last name.").isLength({ max: 80 }).withMessage("Your last name can have up to 80 characters."),
+  body("name").trim()
+  .notEmpty().withMessage("Please enter your name.")
+  .isLength({ max: 80 }).withMessage("Your name can have up to 80 characters.")
+  .matches(/^[\p{L}\s'-]+$/u).withMessage("Your name can only have letters, spaces, apostrophes and hyphens."),
+  body("lastName").trim()
+  .notEmpty().withMessage("Please enter your last name.")
+  .isLength({ max: 80 }).withMessage("Your last name can have up to 80 characters.")
+  .matches(/^[\p{L}\s'-]+$/u).withMessage("Your last name can only have letters, spaces, apostrophes and hyphens."),
   body("email")
     .trim()
     .isLength({ max: 255 })
