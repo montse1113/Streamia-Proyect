@@ -64,16 +64,16 @@ describe("POST /api/v1/auth/register", () => {
 
     it("returns 400 when the name and last name have numbers or symbols", async () => {
         const res = await request(app)
-        .post("/api/v1/auth/register")
-        .send({ name: "123", lastName: "@@@", email:  `symbols_${email}`, password});
+            .post("/api/v1/auth/register")
+            .send({ name: "123", lastName: "@@@", email:  `symbols_${email}`, password});
 
         expect(res.status).toBe(400);
         expect(res.body.errors).toEqual(
             expect.arrayContaining([
                 { field: "name", message: "Your name can only have letters, spaces, apostrophes and hyphens."},
                 { field: "lastName", message: "Your last name can only have letters, spaces, apostrophes and hyphens."}
-            ])
-        )
+            ]),
+        );
     });
 
     it("accepts names with accents, ñ, apostrophes and hyphens", async () => {
