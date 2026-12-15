@@ -24,7 +24,7 @@ export function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      await login({ email, password }) // function from AuthContext
+      await login({ email, password }) // function from the auth store
       navigate(from) // back to where the user was, or the catalog
     } catch (err) {
       // wrong email or password (401), too many tries (429) or no connection

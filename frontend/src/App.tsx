@@ -8,6 +8,7 @@ import { PlayerPage } from './pages/PlayerPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { TitleDetailPage } from './pages/TitleDetailPage'
 import { SubscriptionSuccessPage } from './pages/SubscriptionSuccessPage'
+import { AccountPage } from './pages/AccountPage'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/plans" element={<PlansPage />} />
           <Route path="/subscription/success" element={<SubscriptionSuccessPage />} />
           <Route path="/watch/:id" element={<PlayerPage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
