@@ -10,9 +10,10 @@ The app runs on Railway, in one project with three services:
 
 ## How a change gets to production
 
-1. A pull request to `develop` runs the CI workflow (`.github/workflows/ci.yml`): backend tests against a MySQL service, backend build, and frontend lint and build.
-2. After the merge, Railway sees the new commit on `develop`. "Wait for CI" is on, so it only deploys when the CI run passed.
-3. Railway installs the packages, runs `npm run build` and starts the backend with `npm start` (`node ./dist/app.js`).
+1. Every pull request to `develop` or `main` runs the CI workflow (`.github/workflows/ci.yml`): backend tests against a MySQL service, backend build, and frontend lint, unit tests and build.
+2. Finished work is merged into `develop`. When a version is ready, a `release/vX.Y.Z` branch goes to `main` through a pull request, and `main` gets a tag (`v0.4.0`, `v1.0.0`).
+3. Railway watches `main`. "Wait for CI" is on, so it only deploys when the CI run on `main` passed.
+4. Railway installs the packages, runs `npm run build` and starts the backend with `npm start` (`node ./dist/app.js`).
 
 If Railway is not connected to the repo, the backend can be deployed by hand from the repo root with `railway up --service backend`.
 
@@ -35,6 +36,7 @@ Railway sets `PORT`. The frontend service only needs `VITE_API_URL` with the bac
 
 ## Database
 
+On Dec 15, 2026 the test video urls were replaced, because the Google sample bucket stopped being public. `schema.sql` only runs on a new database, so the production rows were changed with an `UPDATE` script through a Railway tunnel (`railway connect MySQL --tunnel-only`), without opening public access.
 `database/schema.sql` was loaded once with DBeaver through a temporary public TCP proxy, which was removed right after. The backend connects through the private network. The password of the seed admin account was changed in production because its hash is public in the repo.
 
 ## Stripe

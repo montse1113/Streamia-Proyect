@@ -159,3 +159,21 @@ E2E tests are not counted in the coverage. The backend branches that are not cov
 ## CI/CD
 
 Every pull request runs `.github/workflows/ci.yml`: backend tests against a MySQL service and build, and frontend lint, unit tests with coverage and build. After the merge, Railway deploys the new version only if the CI passed. See [Deployment](docs/deployment.md).
+
+## Releases
+
+| Version | Date | What it has |
+| --- | --- | --- |
+| v1.0.0 | Dec 15, 2026 | Final delivery: account page with cancel and payment history, name validation, new test videos, README and tests |
+| v0.4.0 | Dec 3, 2026 | Sprints 3 and 4: plans, Stripe checkout and webhook, catalog, title details and player |
+
+## Not included in this version
+
+| Feature | Issue | Status |
+| --- | --- | --- |
+| Monthly renewal with `invoice.paid` | #74 | The webhook only handles `checkout.session.completed`, so access ends at the end of the first period |
+| Search titles by name | #8 | Backlog |
+| Favorites (My list) | #20 | The `favorites` table exists, there are no routes or screens yet |
+| Admin content CRUD | #21 | Content is loaded with `schema.sql` |
+| Edit profile | — | Only `GET /users/me` exists |
+| 18 titles per page | #34 | The catalog shows 15 per page |
