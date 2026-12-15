@@ -155,7 +155,7 @@ INSERT INTO genres (name) VALUES
 
 -- 16 titles so the catalog has 2 pages (15 per page)
 -- 15 movies (ids 1-15) and 1 series (id 16)
--- test videos from the Google sample bucket (Blender open movies)
+-- test videos from public sample hosts (Blender, test-videos.co.uk, MDN, w3schools)
 INSERT INTO titles (type, title, synopsis, release_year, age_rating, duration_min, poster_url, video_url) VALUES
 ('movie', 'Big Buck Bunny', 'A big rabbit gets revenge on three rodents.', 2008, 'AA', 10, 'https://placehold.co/300x450?text=Big+Buck+Bunny', 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4'),
 ('movie', 'Elephants Dream', 'Two men explore a strange machine.', 2006, 'B', 11, 'https://placehold.co/300x450?text=Elephants+Dream', 'https://www.w3schools.com/html/movie.mp4'),
