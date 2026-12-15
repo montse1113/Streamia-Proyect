@@ -171,7 +171,7 @@ INSERT INTO titles (type, title, synopsis, release_year, age_rating, duration_mi
 ('movie', 'We Are Going On Bullrun', 'A group of friends join a road rally.', 2015, 'B', 1, 'https://placehold.co/300x450?text=Bullrun', 'https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4'),
 ('movie', 'What Car Can You Get For A Grand', 'Looking for the best cheap car.', 2015, 'A', 9, 'https://placehold.co/300x450?text=What+Car', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'),
 ('movie', 'Cosmos Laundromat', 'A sad sheep gets a strange offer.', 2015, 'B', 12, 'https://placehold.co/300x450?text=Cosmos+Laundromat', 'https://www.w3schools.com/html/movie.mp4'),
-('movie', 'Spring', 'A girl and her dog face the spirits of the forest.', 2019, 'A', 8, 'https://placehold.co/300x450?text=Spring', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4');
+('movie', 'Spring', 'A girl and her dog face the spirits of the forest.', 2019, 'A', 8, 'https://placehold.co/300x450?text=Spring', 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4'),
 ('series', 'The Open Lab', 'A group of students build a new invention in every episode.', 2024, 'A', NULL, 'https://placehold.co/300x450?text=The+Open+Lab', NULL);
 
 INSERT INTO title_genres (title_id, genre_id) VALUES
