@@ -30,6 +30,9 @@ export function Navbar() {
           {user ? (
             <>
               <span className="text-neutral-300">Hi, {user.name}</span>
+              <Link to="/account" className={`${linkClass} border border-neutral-700`}>
+                My account
+              </Link>
               <button type="button" onClick={handleLogout} className={`${linkClass} border border-neutral-700`}>
                 Log out
               </button>
